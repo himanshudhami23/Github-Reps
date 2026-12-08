@@ -1,0 +1,12 @@
+<template>
+    <p>
+        Hey There!
+    </p>
+    <div>
+        <lightning-button onclick={showChild} label="Show Child" title="Show Child"></lightning-button>
+        <lightning-button onclick={hideChild} label="Hide Child" title="Hide Child"></lightning-button>
+    </div>
+    <template if:true={isShowChild}>
+        <c-test abc={abc}></c-test>
+    </template>
+</template>

@@ -1,0 +1,232 @@
+<template>
+    <template if:false={isClicked}>
+    <lightning-card title="Email Field Selector">
+        <template if:true={isLoading}>
+            <lightning-spinner alternative-text="Loading..." size="medium"></lightning-spinner>
+        </template>
+    <template if:false={isLoading}>
+        <div class="slds-m-around_small slds-grid slds-gutters">
+            <div class="slds-col slds-size_3-of-12" style="margin-top: 10px; font-weight: bold;">
+                <span class="slds-text-title">Select Object</span>
+            </div>
+            <div class="slds-col slds-size_3-of-12" style="margin-left: 10px; margin-top: 10px; font-weight: bold;">
+                <span class="slds-text-title">Select Object Email Field</span>
+            </div>
+        </div>
+
+        <!-- <template for:each={objectSelections} for:item="obj">
+            <div key={obj.id} class="slds-m-around_small slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_3-of-12">
+                    <lightning-combobox
+                        value={obj.selectedObject}
+                        options={objectOptions}
+                        onchange={handleObjectChange}
+                        data-id={obj.id}
+                        disabled={obj.isDisabled}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-col slds-size_3-of-12" style="margin-right: 0px;">
+                    <lightning-combobox
+                        value={obj.selectedField}
+                        options={obj.fieldOptions}
+                        onchange={handleFieldChange}
+                        class="slds-m-left_small"
+                        data-id={obj.id}
+                        disabled={obj.isDisabled}>
+                    </lightning-combobox>
+                </div>
+
+                <div class="slds-m-around_small slds-grid slds-gutters" style="margin-left: 0px;">
+                    <div class="slds-col slds-size_1-of-12 slds-flex" style="margin-top: 10px; margin-right: 8px;">
+                        <template if:false={isEditMode}>
+                            <lightning-button-icon
+                                icon-name="utility:add"
+                                alternative-text="Add Object"
+                                onclick={addObject}>
+                            </lightning-button-icon>
+                        </template>
+                    </div>
+                    <div class="slds-col slds-size_1-of-12 slds-flex" style="margin-top: 10px; margin-left: 8px;">
+                        <template if:false={isEditMode}>
+                            <lightning-button-icon
+                                icon-name="utility:delete"
+                                alternative-text="Remove Object"
+                                onclick={removeObject}
+                                data-id={obj.id}>
+                            </lightning-button-icon>
+                        </template>
+                    </div>
+                        <template if:true={isEditMode}>
+                            <div class="slds-m-around_small slds-grid slds-gutters" style="margin-left: 0px;">
+                                <div class="slds-col slds-size_1-of-12 slds-flex" style="margin-top: 4px; margin-right: 8px;">
+                                    <lightning-button-icon
+                                        icon-name="utility:add"
+                                        alternative-text="Add Object"
+                                        onclick={addObject}>
+                                    </lightning-button-icon>
+                                </div>
+                                <div class="slds-col slds-size_1-of-12 slds-flex" style="margin-top: 4px; margin-left: 8px; margin-right: 8px;">
+                                    <lightning-button-icon
+                                        icon-name="utility:delete"
+                                        alternative-text="Remove Object"
+                                        onclick={removeObject}
+                                        data-id={obj.id}>
+                                    </lightning-button-icon>
+                                </div>
+                                <div class="slds-col slds-size_1-of-12 slds-flex" style="margin-top: 4px; margin-left: 8px;">
+                                    <lightning-button-icon
+                                        icon-name="utility:edit"
+                                        alternative-text="Edit Row"
+                                        onclick={toggleEdit}
+                                        data-id={obj.id}>
+                                    </lightning-button-icon>
+                                </div>
+                            </div>
+                        </template>
+                </div>
+            </div>
+        </template> -->
+
+        <template for:each={objectSelections} for:item="obj">
+            <template if:false={obj.isDeleted}> 
+                <div key={obj.id} class="slds-m-around_small slds-grid slds-gutters slds-wrap">
+                    <div class="slds-col slds-size_3-of-12">
+                        <lightning-combobox
+                            value={obj.selectedObject}
+                            options={objectOptions}
+                            onchange={handleObjectChange}
+                            data-id={obj.id}
+                            disabled={obj.isDisabled}>
+                        </lightning-combobox>
+                    </div>
+        
+                    <div class="slds-col slds-size_3-of-12" style="margin-right: 0px;">
+                        <lightning-combobox
+                            value={obj.selectedField}
+                            options={obj.fieldOptions}
+                            onchange={handleFieldChange}
+                            class="slds-m-left_small"
+                            data-id={obj.id}
+                            disabled={obj.isDisabled}>
+                        </lightning-combobox>
+                    </div>
+        
+                    <div class="slds-m-around_small slds-grid slds-gutters" style="margin-left: 0px;">
+                        <div class="slds-col slds-size_1-of-12 slds-flex" style="margin-top: 10px; margin-right: 8px;">
+                            <template if:false={isEditMode}>
+                                <lightning-button-icon
+                                    icon-name="utility:add"
+                                    alternative-text="Add Object"
+                                    onclick={addObject}>
+                                </lightning-button-icon>
+                            </template>
+                        </div>
+                        <div class="slds-col slds-size_1-of-12 slds-flex" style="margin-top: 10px; margin-left: 8px;">
+                            <template if:false={isEditMode}>
+                                <lightning-button-icon
+                                    icon-name="utility:delete"
+                                    alternative-text="Remove Object"
+                                    onclick={removeObject}
+                                    data-id={obj.id}>
+                                </lightning-button-icon>
+                            </template>
+                        </div>
+                            <template if:true={isEditMode}>
+                                <div class="slds-m-around_small slds-grid slds-gutters" style="margin-left: 0px;">
+                                    <div class="slds-col slds-size_1-of-12 slds-flex" style="margin-top: 4px; margin-right: 8px;">
+                                        <lightning-button-icon
+                                            icon-name="utility:add"
+                                            alternative-text="Add Object"
+                                            onclick={addObject}>
+                                        </lightning-button-icon>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-12 slds-flex" style="margin-top: 4px; margin-left: 8px; margin-right: 8px;">
+                                        <lightning-button-icon
+                                            icon-name="utility:delete"
+                                            alternative-text="Remove Object"
+                                            onclick={removeObject}
+                                            data-id={obj.id}>
+                                        </lightning-button-icon>
+                                    </div>
+                                    <div class="slds-col slds-size_1-of-12 slds-flex" style="margin-top: 4px; margin-left: 8px;">
+                                        <lightning-button-icon
+                                            icon-name="utility:edit"
+                                            alternative-text="Edit Row"
+                                            onclick={toggleEdit}
+                                            data-id={obj.id}>
+                                        </lightning-button-icon>
+                                    </div>
+                                </div>
+                            </template>
+                    </div>
+                </div>
+            </template> 
+        </template>
+        
+
+
+        <lightning-button 
+            label="Save" 
+            variant="brand" 
+            onclick={handleSave} 
+            class="slds-m-top_medium slds-m-left_medium" 
+            disabled={isSaveDisabled}>
+        </lightning-button>
+		
+		<lightning-button 
+            label="Edit" 
+            variant="brand" 
+            onclick={handleEdit} 
+            class="slds-m-top_medium slds-m-left_medium"
+            if:false={isEditMode}>
+        </lightning-button>
+
+        <lightning-button 
+            label="Cancel" 
+            variant="neutral" 
+            onclick={handleCancel} 
+            class="slds-m-top_medium slds-m-left_medium"
+            if:true={isEditMode}>
+        </lightning-button>
+
+        <lightning-button 
+            label="Next" 
+            variant="neutral" 
+            onclick={handleNext} 
+            class="slds-m-top_medium slds-m-left_medium" 
+            disabled={isNextDisabled}>
+        </lightning-button>
+        
+    </template>
+    </lightning-card>
+    </template>   
+</template>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- <template if:true={isClicked}>
+        <c-reterive-email-field-mapping></c-reterive-email-field-mapping>
+    </template> -->

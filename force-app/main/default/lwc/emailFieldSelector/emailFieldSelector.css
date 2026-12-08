@@ -1,0 +1,53 @@
+.slds-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.slds-m-around_small {
+    margin: 0.5rem;
+}
+
+.slds-m-left_small {
+    margin-left: 0.5rem;
+}
+.fixed-width-combobox .slds-combobox__input {
+    width: 200px; /* Set your desired fixed width */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fixed-width-combobox .slds-combobox__input:hover {
+    overflow: visible;
+    white-space: normal;
+    word-wrap: break-word;
+    z-index: 1;
+    background: white;
+    border: 1px solid #ccc;
+    padding: 5px;
+    position: absolute;
+}
+.custom-width-label {
+    width: 40%;
+    text-align: left;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.custom-width-combobox {
+    width: 40%;
+}
+
+.custom-width-button {
+    width: 2%;
+    display: flex;
+    justify-content: left;
+    align-items: left;
+    margin-top: 15px;
+}
+
+.custom-grid-container {
+    display: flex;
+    align-items: center;
+}
