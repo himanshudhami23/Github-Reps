@@ -19,11 +19,4 @@ public with sharing class AccountController
         System.debug('json List '+JSON.serialize([SELECT id, name, (select id, name from Contacts) from account]));
         return [SELECT id, name, (select id, name from Contacts) from account];
     }
-
-    //Change by Sambhav
-    @AuraEnabled(cacheable=true)
-    public static List<Account> getAccount() {
-        System.debug('json List '+JSON.serialize([SELECT id, name, (select id, name from Contacts) from account]));
-        return [SELECT id, name, (select id, name from Contacts) from account];
-    }
 }
