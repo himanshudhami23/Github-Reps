@@ -30,6 +30,7 @@ public with sharing class AccountController
     @AuraEnabled(cacheable=true)
     public static List<Account> getNewAccounts() {
         System.debug('json List '+JSON.serialize([SELECT id, name, (select id, name from Contacts) from account]));
+        System.debug('json List '); // TEST!!!!!!!!
         return [SELECT id, name, (select id, name from Contacts) from account];
     }
 }
